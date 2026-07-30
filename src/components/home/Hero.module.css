@@ -1,0 +1,132 @@
+.hero {
+  position: relative;
+  background-color: var(--paper);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 7rem);
+  overflow: hidden;
+}
+
+/* Warmes Feld hinter der Textspalte. Kein Farbverlauf über die ganze Seite —
+   nur eine ruhige Fläche, die die Aussage trägt. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 52%;
+  left: -20vw;
+  background-color: var(--linen);
+  z-index: 0;
+}
+
+@media (max-width: 63.99rem) {
+  .hero::before {
+    right: -20vw;
+    bottom: auto;
+    height: 62%;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--step-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--oxide-ink);
+  margin: 0 0 var(--space-l);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-l);
+  max-width: 18ch;
+}
+
+.titleLine {
+  display: block;
+}
+
+/* Die zweite Zeile trägt die Aussage — sie erhält den Akzent. */
+.titleLine:last-child {
+  color: var(--deep-teal);
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: var(--leading-lead);
+  margin: 0 0 var(--space-m);
+  max-width: 36rem;
+}
+
+.audience {
+  font-size: var(--step-body);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-xl);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  margin-bottom: var(--space-xl);
+}
+
+.credential {
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: var(--space-l);
+  max-width: 34rem;
+}
+
+.credentialName {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+.credentialLine {
+  display: block;
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.languageLine {
+  display: block;
+  font-size: var(--step-small);
+  color: var(--text-accent);
+  margin-top: var(--space-s);
+}
+
+.formNote {
+  margin: var(--space-l) 0 0;
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  max-width: 30rem;
+  padding-left: var(--space-m);
+  border-left: 1px solid var(--oxide);
+}
+
+.visual {
+  min-width: 0;
+}

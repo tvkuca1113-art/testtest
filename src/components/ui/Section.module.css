@@ -1,0 +1,134 @@
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.tight {
+  padding-block: var(--section-y-tight);
+}
+
+/* Flächen. Verhältnis siehe docs/03-design-system.md:
+   überwiegend warme, helle Flächen, dunkle Bänder als Zäsur. */
+.paper {
+  background-color: var(--paper);
+}
+
+.linen {
+  background-color: var(--linen);
+}
+
+.sage {
+  background-color: var(--sage-mist);
+}
+
+.teal {
+  background-color: var(--deep-teal);
+  color: var(--text-invert);
+}
+
+.ink {
+  background-color: var(--ink);
+  color: var(--text-invert);
+}
+
+.teal .lead,
+.ink .lead {
+  color: color-mix(in srgb, var(--white) 86%, transparent);
+}
+
+/* Haarlinie als Abschluss statt Schatten oder Rundung. */
+.rule::before {
+  content: '';
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: 0;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.teal.rule::before,
+.ink.rule::before {
+  background-color: var(--border-invert);
+}
+
+/* -------------------------------------------------------------- Kopfbereich */
+
+.header {
+  display: grid;
+  gap: var(--space-l);
+  margin-bottom: var(--space-3xl);
+}
+
+@media (min-width: 64rem) {
+  .header {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap-column);
+    align-items: end;
+  }
+
+  .headerStacked {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 52rem;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--step-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-accent);
+  margin: 0 0 var(--space-m);
+}
+
+.teal .eyebrow,
+.ink .eyebrow {
+  color: var(--text-invert-muted);
+}
+
+/* Kleine Oxid-Marke vor dem Eyebrow — sparsamer Akzenteinsatz. */
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  margin-right: 0.75rem;
+  vertical-align: 0.3em;
+  background-color: currentColor;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-semibold);
+  font-size: var(--step-display-l);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.titleWide {
+  max-width: 34ch;
+}
+
+.intro {
+  font-size: var(--step-body-l);
+  line-height: var(--leading-lead);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+
+.teal .intro,
+.ink .intro {
+  color: color-mix(in srgb, var(--white) 82%, transparent);
+}
+
+.footer {
+  margin-top: var(--space-3xl);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m) var(--space-l);
+  align-items: center;
+}

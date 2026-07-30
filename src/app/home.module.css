@@ -1,0 +1,217 @@
+/* --------------------------------------------------------- Schwerpunkte
+   Bewusst keine Reihe gleicher Karten: eine redaktionelle Liste mit
+   Nummerierung und wechselnder Zeilenlänge. */
+
+.focusList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.focusItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-m);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+@media (min-width: 64rem) {
+  .focusItem {
+    grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--gap-column);
+    align-items: start;
+  }
+
+  /* Die Kopie sitzt in der dritten Spalte, die Überschrift in der zweiten. */
+  .focusBody {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 2 / -1;
+    column-gap: var(--gap-column);
+    align-items: start;
+  }
+}
+
+.focusIndex {
+  font-family: var(--font-serif);
+  font-size: var(--step-body);
+  font-weight: var(--weight-semibold);
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.3em;
+}
+
+.focusHeadline {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-s);
+  max-width: 22ch;
+}
+
+@media (min-width: 64rem) {
+  .focusHeadline {
+    margin-bottom: 0;
+  }
+}
+
+.focusCopy {
+  margin: 0 0 var(--space-m);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+
+.focusLink {
+  font-size: var(--step-small);
+  font-weight: var(--weight-semibold);
+  color: var(--text-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxide) 45%, transparent);
+  padding-bottom: 0.15rem;
+  display: inline-block;
+  min-height: 0;
+}
+
+.focusLink:hover {
+  border-bottom-color: var(--oxide);
+  color: var(--oxide-deep);
+}
+
+/* ------------------------------------------------------------- Die Kanzlei */
+
+.aboutGrid {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 64rem) {
+  .aboutGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+}
+
+.aboutParagraph {
+  max-width: var(--measure);
+  margin: 0 0 1.1em;
+}
+
+.aboutQuote {
+  padding-top: var(--space-m);
+}
+
+/* ------------------------------------------------------------------ Sprache */
+
+.languageGrid {
+  display: grid;
+  gap: var(--space-l);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .languageGrid {
+    grid-template-columns: minmax(0, 7fr) auto;
+    gap: var(--gap-column);
+    align-items: center;
+  }
+}
+
+.languageSecondary {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--text-muted);
+}
+
+/* ----------------------------------------------------------------- Abschluss */
+
+.finalGrid {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 64rem) {
+  .finalGrid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+}
+
+.finalBody {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-xl);
+  color: color-mix(in srgb, var(--white) 86%, transparent);
+}
+
+.finalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  margin-bottom: var(--space-xl);
+}
+
+.finalNote {
+  max-width: 34rem;
+}
+
+.contactBlock {
+  border-top: 1px solid var(--border-invert);
+  padding-top: var(--space-l);
+}
+
+@media (min-width: 64rem) {
+  .contactBlock {
+    border-top: none;
+    border-left: 1px solid var(--border-invert);
+    padding: 0 0 0 var(--space-xl);
+  }
+}
+
+.contactName {
+  font-family: var(--font-serif);
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-s);
+}
+
+.contactAddress {
+  font-style: normal;
+  line-height: var(--leading-loose);
+  color: color-mix(in srgb, var(--white) 88%, transparent);
+  margin-bottom: var(--space-l);
+}
+
+.contactLink {
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 35%, transparent);
+}
+
+.contactLink:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+.hours {
+  font-size: var(--step-small);
+  color: color-mix(in srgb, var(--white) 82%, transparent);
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin: 0 0 0.2rem;
+  max-width: 22rem;
+}
+
+.hoursNote {
+  margin: var(--space-xs) 0 0;
+  color: var(--brass-light);
+}

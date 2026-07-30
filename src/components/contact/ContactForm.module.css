@@ -1,0 +1,275 @@
+.form {
+  display: grid;
+  gap: var(--space-xl);
+  max-width: 44rem;
+}
+
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  padding: 0;
+  margin-bottom: var(--space-xs);
+}
+
+.legendHint {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-m);
+  max-width: var(--measure);
+}
+
+/* Auswahl der Anliegen als klickbare Felder mit echten Radio-Eingaben.
+   Die Eingabe bleibt fokussierbar und wird nicht durch CSS versteckt. */
+.options {
+  display: grid;
+  gap: var(--space-xs);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  min-height: var(--touch-target);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background-color: var(--white);
+  cursor: pointer;
+  font-size: var(--step-body);
+  line-height: 1.35;
+  transition:
+    border-color var(--dur-fast) var(--ease-calm),
+    background-color var(--dur-fast) var(--ease-calm);
+}
+
+.option:hover {
+  border-color: var(--ink);
+}
+
+.option input {
+  margin-top: 0.2em;
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--deep-teal);
+  flex: none;
+}
+
+.option:has(input:checked) {
+  border-color: var(--deep-teal);
+  background-color: var(--linen);
+  font-weight: var(--weight-medium);
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: var(--space-m) 0 0;
+  padding-left: var(--space-m);
+  border-left: 1px solid var(--oxide);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------------- Felder */
+
+.grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 40rem) {
+  .gridTwo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: var(--step-small);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+}
+
+.optional {
+  font-weight: var(--weight-regular);
+  color: var(--text-muted);
+  margin-left: 0.35em;
+}
+
+.fieldHint {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background-color: var(--white);
+  color: var(--ink);
+  font-size: var(--step-body);
+  transition:
+    border-color var(--dur-fast) var(--ease-calm),
+    box-shadow var(--dur-fast) var(--ease-calm);
+}
+
+.input:hover,
+.textarea:hover,
+.select:hover {
+  border-color: var(--ink);
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.select:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: var(--leading-body);
+}
+
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+  background-color: var(--danger-surface);
+}
+
+.error {
+  font-size: var(--step-small);
+  color: var(--danger);
+  font-weight: var(--weight-medium);
+  margin: 0;
+}
+
+/* Unsichtbares Feld gegen automatisierte Einsendungen.
+   Nicht display:none, damit einfache Skripte es ausfüllen; für Menschen und
+   Screenreader ist es entfernt (aria-hidden + tabindex="-1"). */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ----------------------------------------------------------- Einverständnis */
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background-color: var(--white);
+  cursor: pointer;
+  font-size: var(--step-small);
+  line-height: var(--leading-body);
+}
+
+.consent input {
+  margin-top: 0.15em;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--deep-teal);
+  flex: none;
+}
+
+.consent:has(input[aria-invalid='true']) {
+  border-color: var(--danger);
+  background-color: var(--danger-surface);
+}
+
+/* ------------------------------------------------------------- Fehlerübersicht */
+
+.summary {
+  border: 1px solid var(--danger);
+  border-left-width: 3px;
+  border-radius: var(--radius-s);
+  background-color: var(--danger-surface);
+  padding: var(--space-l);
+}
+
+.summaryTitle {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-semibold);
+  color: var(--danger);
+}
+
+.summaryList {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: var(--step-body);
+}
+
+.summaryLink {
+  color: var(--danger);
+  font-weight: var(--weight-medium);
+}
+
+/* ------------------------------------------------------------------- Hinweise */
+
+.confidentiality {
+  border-left: 2px solid var(--oxide);
+  padding: var(--space-s) 0 var(--space-s) var(--space-l);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  align-items: center;
+}
+
+/* ------------------------------------------------------------------- Erfolg */
+
+.success {
+  border: 1px solid var(--success);
+  border-left-width: 3px;
+  border-radius: var(--radius-s);
+  background-color: var(--success-surface);
+  padding: var(--space-xl);
+  max-width: 44rem;
+}
+
+.successTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  margin: 0 0 var(--space-s);
+}
+
+.successBody {
+  margin: 0 0 var(--space-l);
+  color: var(--text);
+}

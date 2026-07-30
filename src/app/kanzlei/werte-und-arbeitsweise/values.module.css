@@ -1,0 +1,56 @@
+.list {
+  list-style: none;
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  max-width: 56rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-m);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .item {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+}
+
+.index {
+  font-family: var(--font-serif);
+  font-size: var(--step-body);
+  font-weight: var(--weight-semibold);
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.35em;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-s);
+}
+
+.text {
+  margin: 0 0 var(--space-m);
+  max-width: var(--measure);
+}
+
+/* Der Prüfsatz: macht den Wert überprüfbar statt behauptet. */
+.test {
+  margin: 0;
+  padding-left: var(--space-m);
+  border-left: 1px solid var(--oxide);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}

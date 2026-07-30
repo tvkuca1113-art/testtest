@@ -1,0 +1,41 @@
+/* Zitat als redaktionelles Element: Serif, große Zeile, ohne Anführungsgrafik
+   und ohne Kursivierung (im Deutschen liest sich Kursiv über mehrere Zeilen
+   schlechter). Die Zäsur entsteht über eine Oxid-Linie. */
+
+.figure {
+  margin: 0;
+  padding-left: var(--space-l);
+  border-left: 2px solid var(--oxide);
+  max-width: 34rem;
+}
+
+@media (min-width: 64rem) {
+  .figure {
+    padding-left: var(--space-xl);
+  }
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  line-height: 1.32;
+  letter-spacing: var(--tracking-title);
+  font-weight: var(--weight-regular);
+  text-wrap: pretty;
+}
+
+.caption {
+  margin-top: var(--space-m);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+[data-invert] .caption {
+  color: color-mix(in srgb, var(--white) 78%, transparent);
+}
+
+[data-invert] .figure {
+  border-left-color: var(--muted-brass);
+}

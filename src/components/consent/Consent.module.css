@@ -1,0 +1,165 @@
+/* Einwilligungshinweis. Kein modaler Block über der Seite: Der Inhalt bleibt
+   lesbar und bedienbar. Es wird ohnehin nichts geladen, bevor entschieden
+   wurde — ein Zwangsdialog wäre unnötig. */
+
+.banner {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: var(--z-consent);
+  max-width: 34rem;
+  background-color: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-l);
+}
+
+@media (min-width: 48rem) {
+  .banner {
+    left: auto;
+    right: var(--space-xl);
+    bottom: var(--space-xl);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  /* Über der mobilen Aktionsleiste. */
+  .banner {
+    bottom: 5rem;
+  }
+}
+
+.title {
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-xs);
+  letter-spacing: var(--tracking-title);
+}
+
+.text {
+  margin: 0 0 var(--space-m);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-s);
+  align-items: center;
+}
+
+/* ------------------------------------------------------- Einstellungsseite */
+
+.settings {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 48rem;
+}
+
+.category {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  padding: var(--space-l);
+  background-color: var(--white);
+}
+
+.categoryHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+}
+
+.categoryTitle {
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  margin: 0;
+  letter-spacing: var(--tracking-title);
+}
+
+.categoryBody {
+  margin: var(--space-s) 0 0;
+  color: var(--text-muted);
+  font-size: var(--step-body);
+  max-width: var(--measure);
+}
+
+/* Schalter als echtes Kontrollkästchen mit sichtbarer Beschriftung. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--step-small);
+  font-weight: var(--weight-medium);
+  min-height: var(--touch-target);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--deep-teal);
+}
+
+.toggle input:disabled {
+  cursor: not-allowed;
+}
+
+.fixedLabel {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-m);
+  font-size: var(--step-small);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.inactive {
+  margin: var(--space-m) 0 0;
+  font-size: var(--step-small);
+  color: var(--text-accent);
+}
+
+.status {
+  margin-top: var(--space-l);
+  padding: var(--space-m) var(--space-l);
+  background-color: var(--linen);
+  border-radius: var(--radius-s);
+  font-size: var(--step-small);
+}
+
+.saved {
+  color: var(--success);
+  font-weight: var(--weight-semibold);
+}
+
+.notUsed {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: var(--step-body);
+}

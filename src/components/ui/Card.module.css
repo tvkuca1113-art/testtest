@@ -1,0 +1,228 @@
+/* Karten ohne Schweben: Tiefe entsteht über Fläche, Haarlinie und Innenraum.
+   Keine großen Radien, keine Schatten im Ruhezustand. */
+
+.grid {
+  display: grid;
+  gap: var(--gap-column);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+/* Bewusst nicht immer drei gleiche Karten: das 2-3-Muster bricht die
+   Gleichförmigkeit auf, ohne unruhig zu werden. */
+.gridTwo {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  position: relative;
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--space-xl);
+  }
+}
+
+.linkCard {
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--dur-fast) var(--ease-calm),
+    background-color var(--dur-fast) var(--ease-calm),
+    transform var(--dur-base) var(--ease-calm);
+}
+
+.linkCard:hover {
+  border-color: var(--ink);
+  background-color: var(--paper);
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .linkCard:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.linkCard:hover .cardTitle {
+  color: var(--oxide-deep);
+}
+
+/* Oxid-Marke oben links, nur bei Hover/Fokus sichtbar: minimaler Akzent. */
+.linkCard::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 0;
+  background-color: var(--oxide);
+  transition: height var(--dur-base) var(--ease-out);
+}
+
+.linkCard:hover::after,
+.linkCard:focus-visible::after {
+  height: 3rem;
+}
+
+.cardTitle {
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0;
+  transition: color var(--dur-fast) var(--ease-calm);
+}
+
+.cardTitleSerif {
+  font-family: var(--font-serif);
+}
+
+.cardText {
+  color: var(--text-muted);
+  font-size: var(--step-body);
+  margin: 0;
+}
+
+.cardMeta {
+  margin-top: auto;
+  padding-top: var(--space-s);
+  font-size: var(--step-small);
+  font-weight: var(--weight-semibold);
+  color: var(--text-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.cardMetaArrow {
+  width: 0.9em;
+  height: 0.9em;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.linkCard:hover .cardMetaArrow {
+  transform: translateX(0.25em);
+}
+
+/* -------------------------------------------------------- Aufzählungskarten
+   Für „Welche Aufgaben übernommen werden“: Label + Erläuterung. */
+
+.definitionList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.definitionRow {
+  display: grid;
+  gap: var(--space-2xs) var(--gap-column);
+  padding-block: var(--space-l);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 48rem) {
+  .definitionRow {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+}
+
+.definitionLabel {
+  font-weight: var(--weight-semibold);
+  font-size: var(--step-body-l);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0;
+}
+
+.definitionText {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------- Listenblock */
+
+.checkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-s);
+  max-width: var(--measure);
+}
+
+.checkItem {
+  position: relative;
+  padding-left: 1.75rem;
+  margin: 0;
+}
+
+/* Marke statt Icon-Set: eine kurze Linie in Oxid. */
+.checkItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.75rem;
+  height: 1px;
+  background-color: var(--oxide);
+}
+
+[data-invert] .checkItem::before {
+  background-color: var(--muted-brass);
+}
+
+/* ------------------------------------------------------------- Hinweisblock */
+
+.note {
+  border-left: 2px solid var(--oxide);
+  padding: var(--space-m) 0 var(--space-m) var(--space-l);
+  background-color: transparent;
+  max-width: var(--measure);
+}
+
+.noteTitle {
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-2xs);
+}
+
+.noteText {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step-small);
+  line-height: var(--leading-loose);
+}
+
+[data-invert] .noteText {
+  color: color-mix(in srgb, var(--white) 80%, transparent);
+}
+
+/* --------------------------------------------------------------- Empty State */
+
+.empty {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-s);
+  padding: var(--space-xl);
+  text-align: left;
+  max-width: var(--measure);
+}
+
+.emptyTitle {
+  font-weight: var(--weight-semibold);
+  font-size: var(--step-body-l);
+  margin: 0 0 var(--space-xs);
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--text-muted);
+}

@@ -1,0 +1,97 @@
+/* Situationsauswahl als redaktionelle Liste, nicht als Kartenreihe.
+   Jede Zeile ist ein großes Ziel; die Trennung erfolgt über Haarlinien. */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 64rem) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap-column);
+  }
+
+  /* Rechte Spalte leicht versetzt: kontrollierte Asymmetrie. */
+  .item:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+.item {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-m);
+  padding-block: var(--space-l);
+  text-decoration: none;
+  color: inherit;
+  min-height: var(--touch-target);
+  transition: color var(--dur-fast) var(--ease-calm);
+}
+
+.link:hover {
+  color: inherit;
+}
+
+.index {
+  font-family: var(--font-serif);
+  font-size: var(--step-small);
+  font-weight: var(--weight-semibold);
+  color: var(--text-accent);
+  padding-top: 0.35em;
+  min-width: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-2xs);
+  transition: color var(--dur-fast) var(--ease-calm);
+}
+
+.link:hover .title {
+  color: var(--oxide-deep);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step-body);
+  max-width: 34rem;
+}
+
+.arrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  margin-top: 0.5em;
+  color: var(--text-muted);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    color var(--dur-fast) var(--ease-calm);
+}
+
+.link:hover .arrow {
+  transform: translateX(0.3rem);
+  color: var(--oxide);
+}
+
+.cta {
+  margin-top: var(--space-2xl);
+}

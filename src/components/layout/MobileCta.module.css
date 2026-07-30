@@ -1,0 +1,62 @@
+/* Fester Handlungsaufruf am unteren Rand — nur auf schmalen Ansichten.
+   Bewusst schmal gehalten, damit er den Inhalt nicht verdeckt. Auf der
+   Kontaktseite wird er nicht ausgeliefert, weil dort das Formular steht. */
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-header);
+  padding: 0.625rem var(--gutter) max(0.625rem, env(safe-area-inset-bottom));
+  background-color: color-mix(in srgb, var(--paper) 96%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .bar {
+    display: none;
+  }
+}
+
+.primary {
+  flex: 1 1 auto;
+}
+
+.phone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.phone:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.phone svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Platz am Seitenende, damit die Leiste nichts überdeckt. */
+.spacer {
+  height: 4.5rem;
+}
+
+@media (min-width: 48rem) {
+  .spacer {
+    display: none;
+  }
+}

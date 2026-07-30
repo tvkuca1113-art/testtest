@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Signatur-Interaktion: „Von Komplexität zu Klarheit.“
+
+   Idee: Abstrakte Dokumentfragmente — Zeilen, Zahlenblöcke, Bruchstücke —
+   beginnen in einer leicht ungeordneten, aber ruhigen Komposition. Beim
+   Scrollen richten sie sich aus, bis ein geordnetes System entsteht und die
+   Wörter „verstehen“, „ordnen“ und „entscheiden“ lesbar werden.
+
+   Technik: ausschließlich CSS mit scroll-getriebener Animation
+   (animation-timeline). Kein JavaScript, keine Animationsbibliothek, keine
+   Layout-Verschiebung des restlichen Inhalts.
+
+   Abstufung:
+   - Browser mit Unterstützung   → Animation beim Scrollen.
+   - Browser ohne Unterstützung  → dauerhaft der geordnete Endzustand.
+   - prefers-reduced-motion      → dauerhaft der geordnete Endzustand.
+   - schmale Ansichten (< 64rem) → dauerhaft der geordnete Endzustand,
+                                   damit auf schwächeren Geräten keine
+                                   Animationslast entsteht.
+
+   Der Endzustand ist immer der aussagekräftige: Wer die Animation nicht
+   sieht, verliert keine Information.
+   ========================================================================== */
+
+.field {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: var(--space-l);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  /* Kein Schatten: Tiefe kommt aus der Fläche, nicht aus dem Schweben. */
+  overflow: hidden;
+  /* Verhindert, dass ungeordnete Fragmente das Layout beeinflussen. */
+  contain: layout paint;
+}
+
+@media (min-width: 64rem) {
+  .field {
+    padding: var(--space-xl);
+    gap: 0.625rem;
+  }
+}
+
+/* Feine Rasterung im Hintergrund: sichtbar wird die Ordnung, in die sich
+   die Fragmente einfügen. */
+.field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--sage-mist) 55%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 12.5% 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 0.5rem;
+}
+
+/* Ein Fragment: eine abstrakte Dokumentzeile. */
+.frag {
+  height: 0.375rem;
+  border-radius: 1px;
+  background-color: var(--sage-mist);
+  flex: none;
+  width: var(--w);
+  /* Ungeordneter Ausgangszustand */
+  transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--dr));
+  opacity: var(--o, 0.75);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Betonte Fragmente in Oxid — maximal wenige, damit der Akzent knapp bleibt. */
+.fragAccent {
+  background-color: color-mix(in srgb, var(--oxide) 55%, var(--linen));
+}
+
+/* Zahlenblock: deutet Ziffern an, ohne echte Zahlen zu behaupten. */
+.fragBlock {
+  height: 0.75rem;
+  background-color: var(--linen);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sage-mist) 70%, transparent);
+}
+
+/* Die drei Wörter. Anfangs unscharf und blass, am Ende klar lesbar. */
+.word {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  color: var(--ink);
+  line-height: 1.1;
+  transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--dr));
+  transform-origin: left center;
+}
+
+.wordAccent {
+  color: var(--oxide-ink);
+}
+
+.caption {
+  margin: var(--space-l) 0 0;
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.caption::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background-color: var(--oxide);
+  flex: none;
+}
+
+/* ------------------------------------------------------------- Endzustand
+   Standard ist die Ordnung: Fragmente ausgerichtet, Wörter lesbar. So sieht
+   die Komposition ohne Animation aus. */
+.frag,
+.word {
+  --dx: 0px;
+  --dy: 0px;
+  --dr: 0deg;
+}
+
+/* ------------------------------------------------------- Animierte Fassung */
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  @supports (animation-timeline: view()) {
+    /* Ungeordneter Ausgangszustand nur dann setzen, wenn er auch animiert
+       aufgelöst werden kann. */
+    .frag {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 60%;
+    }
+
+    .word {
+      animation: clarify linear both;
+      animation-timeline: view();
+    }
+
+    /* Die Wörter werden nacheinander lesbar: verstehen → ordnen → entscheiden. */
+    .word1 {
+      animation-range: entry 25% cover 45%;
+    }
+    .word2 {
+      animation-range: entry 35% cover 55%;
+    }
+    .word3 {
+      animation-range: entry 45% cover 65%;
+    }
+
+    .field::before {
+      animation: grid-in linear both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 60%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translate3d(var(--sx), var(--sy), 0) rotate(var(--sr));
+    opacity: var(--so, 0.35);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: var(--o, 0.75);
+  }
+}
+
+@keyframes clarify {
+  from {
+    transform: translate3d(var(--sx), var(--sy), 0) rotate(var(--sr));
+    opacity: 0.12;
+    filter: blur(3px);
+  }
+  60% {
+    opacity: 0.6;
+    filter: blur(1px);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes grid-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Im erzwungenen Kontrastmodus wird die Grafik zurückgenommen: Sie trägt
+   keine Information, die nicht auch im Text steht. */
+@media (forced-colors: active) {
+  .field::before {
+    display: none;
+  }
+
+  .frag {
+    background-color: CanvasText;
+    opacity: 0.35;
+  }
+}

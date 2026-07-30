@@ -1,0 +1,90 @@
+/* Gemeinsame Typografie der Rechtstexte.
+   Enge Lesebreite, klare Überschriftenhierarchie, keine Dekoration. */
+
+.legal {
+  max-width: 46rem;
+}
+
+.legal section {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--border);
+}
+
+.legal section:last-child {
+  border-bottom: none;
+}
+
+.legal h2 {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-m);
+  max-width: 26ch;
+}
+
+.legal h3 {
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+.legal p {
+  max-width: var(--measure);
+  margin: 0 0 1.1em;
+}
+
+.legal p:last-child {
+  margin-bottom: 0;
+}
+
+.legal ul {
+  max-width: var(--measure);
+}
+
+.legal a {
+  word-break: break-word;
+}
+
+.address {
+  font-style: normal;
+  display: grid;
+  gap: 0.15rem;
+  line-height: var(--leading-loose);
+  margin-bottom: 1.1em;
+}
+
+.small {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+.pendingList {
+  margin: var(--space-s) 0 0;
+  padding-left: 1.25rem;
+  font-size: var(--step-small);
+}
+
+.pendingList li {
+  margin-bottom: 0.4rem;
+}
+
+.summary {
+  background-color: var(--linen);
+  border-radius: var(--radius-s);
+  padding: var(--space-l);
+  margin-bottom: var(--space-xl);
+  max-width: 46rem;
+}
+
+.summaryTitle {
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-s);
+}
+
+.notUsedList {
+  max-width: var(--measure);
+  color: var(--text-muted);
+}

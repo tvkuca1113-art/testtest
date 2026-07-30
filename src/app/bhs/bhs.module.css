@@ -1,0 +1,159 @@
+.hero {
+  background-color: var(--linen);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 64rem) {
+  .heroInner {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--step-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--oxide-ink);
+  margin-bottom: var(--space-l);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-l);
+  max-width: 20ch;
+}
+
+.title span:last-child {
+  color: var(--deep-teal);
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: var(--leading-lead);
+  margin: 0 0 var(--space-m);
+  max-width: 38rem;
+}
+
+.supporting {
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-medium);
+  color: var(--text-accent);
+  margin: 0 0 var(--space-xl);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  margin-bottom: var(--space-xl);
+}
+
+.credential {
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: var(--space-l);
+  max-width: 36rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.credentialLine {
+  font-family: var(--font-serif);
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-semibold);
+}
+
+.credentialNote,
+.languageNote {
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+.languageNote {
+  color: var(--text-accent);
+}
+
+.formNote {
+  margin-bottom: var(--space-xl);
+}
+
+.privacyNote {
+  margin-top: var(--space-l);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ Kontakt */
+
+.contactGrid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 48rem) {
+  .contactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-column);
+  }
+}
+
+.contactLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-s);
+}
+
+.contactAddress {
+  font-style: normal;
+  line-height: var(--leading-loose);
+  margin-bottom: var(--space-m);
+}
+
+.contactLink {
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 35%, transparent);
+}
+
+.contactLink:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  max-width: 20rem;
+  margin: 0 0 0.2rem;
+  font-size: var(--step-small);
+}
+
+.hoursNote {
+  margin-top: var(--space-s);
+  font-size: var(--step-small);
+  color: var(--brass-light);
+}
+
+.legalNote {
+  margin: var(--space-2xl) 0 0;
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--border-invert);
+  font-size: var(--step-small);
+  color: color-mix(in srgb, var(--white) 78%, transparent);
+  max-width: 46rem;
+}

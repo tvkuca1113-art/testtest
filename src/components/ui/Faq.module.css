@@ -1,0 +1,115 @@
+/* Akkordeon auf Basis von <details>/<summary>.
+   Vorteil: von Screenreadern korrekt als aufklappbare Gruppe angekündigt,
+   tastaturbedienbar und ohne JavaScript funktionsfähig. */
+
+.list {
+  border-top: 1px solid var(--border);
+  max-width: 52rem;
+}
+
+.item {
+  border-bottom: 1px solid var(--border);
+}
+
+.summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding-block: var(--space-l);
+  min-height: var(--touch-target);
+  cursor: pointer;
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  list-style: none;
+  transition: color var(--dur-fast) var(--ease-calm);
+}
+
+/* Standardmarker entfernen (WebKit und andere). */
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::marker {
+  content: '';
+}
+
+.summary:hover {
+  color: var(--oxide-deep);
+}
+
+.summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.35em;
+  position: relative;
+}
+
+.icon::before,
+.icon::after {
+  content: '';
+  position: absolute;
+  background-color: var(--oxide);
+  transition: transform var(--dur-base) var(--ease-calm);
+}
+
+/* Waagerechte Linie bleibt, senkrechte verschwindet beim Öffnen. */
+.icon::before {
+  inset-inline: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.icon::after {
+  inset-block: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.item[open] .icon::after {
+  transform: translateX(-50%) scaleY(0);
+}
+
+.answer {
+  padding-bottom: var(--space-l);
+  max-width: var(--measure);
+  color: var(--text-muted);
+}
+
+.answer > * + * {
+  margin-top: 0.9em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item[open] .answer {
+    animation: reveal var(--dur-base) var(--ease-out);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.disclaimer {
+  margin-top: var(--space-xl);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}

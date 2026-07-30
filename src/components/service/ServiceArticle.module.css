@@ -1,0 +1,208 @@
+/* Aufbau einer Leistungsseite: erst die Situation, dann die Leistung.
+   Die Reihenfolge ist bewusst inhaltlich und nicht dekorativ. */
+
+.hero {
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  background-color: var(--linen);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.heroInner {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 64rem) {
+  .heroInner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--step-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--oxide-ink);
+  margin: 0 0 var(--space-m);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-l);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-l);
+  max-width: 26ch;
+}
+
+.titleLine {
+  display: block;
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: var(--leading-lead);
+  margin: 0;
+  max-width: 38rem;
+}
+
+/* Kurzübersicht rechts: worum es geht, ohne dass man scrollen muss. */
+.aside {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-s);
+  padding: var(--space-l);
+  background-color: var(--paper);
+}
+
+.asideHeading {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-s);
+}
+
+.asideList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.asideList li {
+  margin: 0;
+}
+
+.asideLink {
+  display: block;
+  padding: 0.4rem 0;
+  font-size: var(--step-small);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.asideList li:last-child .asideLink {
+  border-bottom: none;
+}
+
+.asideLink:hover {
+  color: var(--oxide-deep);
+}
+
+/* ------------------------------------------------------------------ Abschnitte */
+
+.block {
+  padding-block: var(--section-y-tight);
+  border-bottom: 1px solid var(--border);
+}
+
+.block:last-of-type {
+  border-bottom: none;
+}
+
+.blockGrid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 64rem) {
+  .blockGrid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap-column);
+    align-items: start;
+  }
+}
+
+.blockHeading {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0;
+  max-width: 22ch;
+}
+
+.blockBody > * + * {
+  margin-top: 1.1em;
+}
+
+.blockBody p {
+  max-width: var(--measure);
+  color: var(--text);
+}
+
+.situationBody p {
+  font-size: var(--step-body-l);
+}
+
+.intro {
+  color: var(--text-muted);
+  max-width: var(--measure);
+  margin-bottom: var(--space-l);
+}
+
+/* -------------------------------------------------------------------- Abschluss */
+
+.ctaBlock {
+  background-color: var(--deep-teal);
+  color: var(--text-invert);
+  padding-block: var(--section-y-tight);
+}
+
+.ctaGrid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 64rem) {
+  .ctaGrid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap-column);
+    align-items: center;
+  }
+}
+
+.ctaHeading {
+  font-family: var(--font-serif);
+  font-size: var(--step-display-m);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-s);
+}
+
+.ctaBody {
+  margin: 0;
+  color: color-mix(in srgb, var(--white) 84%, transparent);
+  max-width: 34rem;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+}
+
+/* --------------------------------------------------------------- Querverweise */
+
+.related {
+  padding-block: var(--section-y-tight);
+}
+
+.relatedHeading {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-l);
+}

@@ -1,0 +1,203 @@
+.footer {
+  background-color: var(--deep-teal);
+  color: var(--text-invert);
+  padding-block: var(--space-4xl) var(--space-xl);
+  margin-top: auto;
+}
+
+.top {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 64rem) {
+  .top {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap-column);
+  }
+}
+
+/* -------------------------------------------------------------- Wortmarke */
+
+.brandLine1 {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-brass);
+}
+
+.brandLine2 {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  margin-bottom: var(--space-m);
+}
+
+.credential {
+  font-size: var(--step-small);
+  color: var(--brass-light);
+  margin: 0 0 var(--space-l);
+  max-width: 22rem;
+}
+
+.address {
+  font-style: normal;
+  font-size: var(--step-body);
+  line-height: var(--leading-loose);
+  display: grid;
+  gap: var(--space-s);
+}
+
+.addressBlock {
+  display: grid;
+}
+
+.contactLink {
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 30%, transparent);
+  width: fit-content;
+  padding-block: 0.15rem;
+  transition: border-color var(--dur-fast) var(--ease-calm);
+}
+
+.contactLink:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 0.15rem;
+}
+
+.hours {
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--step-small);
+}
+
+.hoursRow {
+  display: flex;
+  gap: var(--space-s);
+  flex-wrap: wrap;
+}
+
+.hoursDays {
+  min-width: 11rem;
+  color: color-mix(in srgb, var(--white) 88%, transparent);
+}
+
+.hoursNote {
+  color: var(--brass-light);
+}
+
+/* ------------------------------------------------------------- Linkspalten */
+
+.columns {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
+.columnHeading {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin: 0 0 var(--space-m);
+  font-weight: var(--weight-semibold);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.list li {
+  margin: 0;
+}
+
+.link {
+  display: inline-block;
+  color: color-mix(in srgb, var(--white) 90%, transparent);
+  text-decoration: none;
+  font-size: var(--step-small);
+  padding-block: 0.5rem;
+  transition: color var(--dur-fast) var(--ease-calm);
+}
+
+.link:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ------------------------------------------------------------------ Abschluss */
+
+.bottom {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--border-invert);
+  display: grid;
+  gap: var(--space-m);
+}
+
+@media (min-width: 64rem) {
+  .bottom {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: start;
+    gap: var(--gap-column);
+  }
+}
+
+.disclaimer {
+  font-size: var(--step-small);
+  color: color-mix(in srgb, var(--white) 76%, transparent);
+  margin: 0;
+  max-width: 44rem;
+}
+
+.meta {
+  font-size: var(--step-small);
+  color: color-mix(in srgb, var(--white) 76%, transparent);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.social {
+  display: flex;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+}
+
+.socialLink {
+  color: var(--white);
+  text-decoration: none;
+  font-size: var(--step-small);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 30%, transparent);
+  padding-block: 0.35rem;
+}
+
+.socialLink:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+.noEmbedNote {
+  font-size: 0.8125rem;
+  color: var(--brass-light);
+  margin: var(--space-xs) 0 0;
+}

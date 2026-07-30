@@ -1,0 +1,140 @@
+.grid {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+}
+
+.aside {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  padding: var(--space-l);
+  background-color: var(--linen);
+}
+
+@media (min-width: 48rem) {
+  .aside {
+    padding: var(--space-xl);
+  }
+}
+
+@media (min-width: 64rem) {
+  .aside {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-l));
+  }
+}
+
+.asideTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-l);
+}
+
+.details {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.details dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+  margin-top: var(--space-m);
+}
+
+.details dt:first-of-type {
+  margin-top: 0;
+}
+
+.details dd {
+  margin: 0.2rem 0 0;
+  font-size: var(--step-body);
+}
+
+.details a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding-block: 0.2rem;
+  display: inline-block;
+  word-break: break-word;
+}
+
+.details a:hover {
+  color: var(--oxide-deep);
+  border-bottom-color: var(--oxide);
+}
+
+.address {
+  font-style: normal;
+  line-height: var(--leading-loose);
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  font-size: var(--step-small);
+  max-width: 18rem;
+}
+
+.hoursNote {
+  display: block;
+  font-size: var(--step-small);
+  color: var(--text-accent);
+  margin-top: 0.35rem;
+}
+
+.anfahrt {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.anfahrtTitle {
+  font-size: var(--step-body-l);
+  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-xs);
+}
+
+.anfahrtText {
+  margin: 0 0 var(--space-s);
+  font-size: var(--step-body);
+}
+
+.anfahrtNote {
+  margin: 0 0 var(--space-m);
+  font-size: var(--step-small);
+  color: var(--text-muted);
+}
+
+.mapLink {
+  font-size: var(--step-small);
+  font-weight: var(--weight-semibold);
+  color: var(--text-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxide) 45%, transparent);
+  display: inline-block;
+  min-height: var(--touch-target);
+  padding-top: 0.6rem;
+}
+
+.mapLink:hover {
+  border-bottom-color: var(--oxide);
+}
+
+.asideNote {
+  margin-top: var(--space-xl);
+}

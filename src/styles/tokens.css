@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Kanzlei Jasmina Hodzic — Design Tokens
+   Einzige Quelle der Wahrheit fuer Farbe, Typografie, Raster, Abstand,
+   Radien, Schatten, Bewegung und Breakpoints.
+
+   Die dokumentierten Kontrastwerte sind gegen WCAG 2.2 geprueft
+   (Berechnung siehe docs/03-design-system.md).
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------- Farbe */
+
+  /* Basisfarben der Marke */
+  --ink: #101918; /* Haupttextfarbe, sehr dunkles Grünschwarz */
+  --deep-teal: #173a37; /* Primärfläche, Buttons, dunkle Bänder */
+  --linen: #f4f0e8; /* warme Sekundärfläche */
+  --paper: #fbfaf6; /* Standardhintergrund */
+  --oxide: #b76548; /* Akzent: Linien, Marken, Fokusring (KEIN Fließtext) */
+  --sage-mist: #d7e2dc; /* kühle, ruhige Fläche */
+  --muted-brass: #b4976b; /* Akzent auf dunklem Grund, große Schrift */
+  --white: #ffffff;
+
+  /* Abgeleitete, kontrastgeprüfte Varianten.
+     Notwendig, weil --oxide auf --paper nur 4,05:1 erreicht und damit für
+     Fließtext (4,5:1) nicht zulässig ist. */
+  --oxide-ink: #8e4a31; /* 6,33:1 auf --paper  → Links, Eyebrow-Text */
+  --oxide-deep: #7a3f2a; /* 8,0:1  auf --paper  → Hover-Zustand */
+  --brass-light: #cbb48d; /* 6,16:1 auf --deep-teal → Kleintext auf dunkel */
+  --teal-hover: #0f2a28; /* dunkler als --deep-teal für Hover */
+
+  /* Neutrale Abstufungen, aus --ink abgeleitet */
+  --ink-80: #3a4443;
+  --ink-64: #5c6564; /* 5,0:1 auf --paper → Sekundärtext, gerade AA-konform */
+  --ink-40: #98a09e; /* nur dekorativ / Trennlinien, NIE für Text */
+  --hairline: #dcd8ce; /* Trennlinie auf --paper */
+  --hairline-strong: #c3bdb0;
+  --hairline-dark: #2c4a46; /* Trennlinie auf --deep-teal */
+
+  /* Semantische Zuweisungen (Komponenten nutzen ausschließlich diese) */
+  --surface: var(--paper);
+  --surface-alt: var(--linen);
+  --surface-cool: var(--sage-mist);
+  --surface-invert: var(--deep-teal);
+  --surface-invert-deep: var(--ink);
+
+  --text: var(--ink);
+  --text-muted: var(--ink-64);
+  --text-invert: var(--white);
+  --text-invert-muted: var(--brass-light);
+  --text-accent: var(--oxide-ink);
+
+  --border: var(--hairline);
+  --border-strong: var(--hairline-strong);
+  --border-invert: var(--hairline-dark);
+
+  --focus-ring: var(--oxide); /* 4,05:1 auf --paper → > 3:1, zulässig */
+  --focus-ring-invert: var(--brass-light);
+
+  --danger: #8c2f22; /* 7,4:1 auf --paper → Fehlermeldungen */
+  --danger-surface: #fbeeeb;
+  --success: #1f5d43; /* 6,6:1 auf --paper → Erfolgsmeldungen */
+  --success-surface: #eaf2ed;
+
+  /* ------------------------------------------------------------ Typografie */
+
+  /* Familien werden in src/lib/fonts.ts über next/font/local gesetzt.
+     Die Reihenfolge realisiert die zeichenweise Ersetzung:
+     latin → latin-ext (BHS-Zeichen č ć š ž đ) → Systemschrift. */
+  --font-serif:
+    var(--font-serif-latin), var(--font-serif-latin-ext), Georgia, 'Times New Roman', serif;
+  --font-sans:
+    var(--font-sans-latin), var(--font-sans-latin-ext), ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Arial, sans-serif;
+
+  /* Fluide Skala. Untergrenze = Mobil (360 px), Obergrenze = 1600 px. */
+  --step-display-xl: clamp(2.625rem, 1.75rem + 3.9vw, 5rem); /* Hero-H1 */
+  --step-display-l: clamp(2.125rem, 1.6rem + 2.35vw, 3.375rem); /* H2 */
+  --step-display-m: clamp(1.625rem, 1.35rem + 1.25vw, 2.25rem); /* H3 */
+  --step-title: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* H4, Kartentitel */
+  --step-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem); /* Lead-Absatz */
+  --step-body-l: 1.125rem;
+  --step-body: 1.0625rem; /* 17 px Grundtext */
+  --step-small: 0.9375rem;
+  --step-eyebrow: 0.875rem; /* kein Kleinstext in Versalien */
+
+  --leading-tight: 1.08;
+  --leading-display: 1.14;
+  --leading-title: 1.28;
+  --leading-lead: 1.55;
+  --leading-body: 1.72;
+  --leading-loose: 1.8;
+
+  --tracking-display: -0.018em;
+  --tracking-title: -0.008em;
+  --tracking-body: 0;
+  --tracking-eyebrow: 0.06em; /* zurückhaltend, nicht gesperrt */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ----------------------------------------------------------------- Raster */
+  --grid-columns: 12;
+  --container-max: 82.5rem; /* 1320 px */
+  --container-wide: 96rem; /* 1536 px, nur Editorial-Bleed */
+  --container-narrow: 56rem; /* 896 px */
+  --measure: 44rem; /* ~704 px, Lesebreite */
+  --measure-tight: 34rem; /* Headline-Zeilenlänge */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --gap-column: clamp(1.5rem, 2.5vw, 2.5rem);
+
+  /* ---------------------------------------------------------------- Abstand */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+  --section-y: clamp(4rem, 9vw, 8.5rem);
+  --section-y-tight: clamp(3rem, 6vw, 5.5rem);
+
+  /* ----------------------------------------------------------------- Radien
+     Bewusst klein: Die Anmutung soll editorial sein, nicht Fintech-Karte. */
+  --radius-xs: 2px;
+  --radius-s: 3px;
+  --radius-m: 5px;
+  --radius-pill: 999px;
+
+  /* --------------------------------------------------------------- Schatten
+     Sehr sparsam. Tiefe entsteht über Fläche und Haarlinien, nicht über
+     schwebende Karten. */
+  --shadow-subtle: 0 1px 2px rgba(16, 25, 24, 0.04);
+  --shadow-raised: 0 12px 32px -18px rgba(16, 25, 24, 0.22);
+
+  /* -------------------------------------------------------------- Bewegung */
+  --dur-instant: 90ms;
+  --dur-fast: 170ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+  --dur-reveal: 640ms;
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.5, 0, 0.5, 1);
+
+  /* --------------------------------------------------------------- Sonstige */
+  --header-height: 4.5rem;
+  --header-height-lg: 5.5rem;
+  --touch-target: 2.75rem; /* 44 px */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-dialog: 300;
+  --z-consent: 400;
+  --z-skiplink: 500;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: var(--header-height-lg);
+  }
+}
+
+/* Bewegungsreduktion: Dauern auf nahezu Null. Einzelne Komponenten stellen
+   zusätzlich eine statische Entsprechung bereit. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-reveal: 1ms;
+  }
+}
+
+/* Erzwungene Farben (Windows-Kontrastmodus): Systemfarben übernehmen. */
+@media (forced-colors: active) {
+  :root {
+    --border: CanvasText;
+    --border-strong: CanvasText;
+    --border-invert: CanvasText;
+    --focus-ring: Highlight;
+    --focus-ring-invert: Highlight;
+  }
+}
