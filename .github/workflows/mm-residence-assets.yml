@@ -1,0 +1,52 @@
+name: MM Residence Assets
+on:
+  push:
+    branches: ["mm-residence-assets-20260917"]
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p mm-residence-download
+          while IFS=$'\t' read -r path url source; do
+            [ -z "$path" ] && continue
+            mkdir -p "mm-residence-download/$(dirname "$path")"
+            echo "Downloading $path"
+            curl -L --fail --retry 3 --connect-timeout 20 --max-time 120 \
+              -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/152 Safari/537.36' \
+              "$url" -o "mm-residence-download/$path"
+          done < mm-residence-assets/urls.tsv
+          cp mm-residence-assets/urls.tsv mm-residence-download/SOURCES.tsv
+          cat > mm-residence-download/README.txt <<'EOF'
+MM Residence Mostar — public reference image pack
+Sources: official MM Residence website and public Expedia property gallery.
+Prepared for redesign prototyping/reference. Confirm image usage rights with the property owner before final publication.
+EOF
+          python - <<'PY'
+          from PIL import Image
+          import pathlib, hashlib
+          root=pathlib.Path('mm-residence-download')
+          lines=['file\twidth\theight\tbytes\tsha256']
+          for p in sorted(root.rglob('*.jpg')):
+              try:
+                  with Image.open(p) as im:
+                      w,h=im.size
+                  data=p.read_bytes()
+                  lines.append(f"{p.relative_to(root)}\t{w}\t{h}\t{len(data)}\t{hashlib.sha256(data).hexdigest()}")
+              except Exception as e:
+                  lines.append(f"{p.relative_to(root)}\tERROR\tERROR\t{p.stat().st_size}\t{e}")
+          (root/'MANIFEST.tsv').write_text('\n'.join(lines), encoding='utf-8')
+          PY
+          zip -r MM-Residence-Mostar-Photos.zip mm-residence-download
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: MM-Residence-Mostar-Photos
+          path: MM-Residence-Mostar-Photos.zip
+          retention-days: 3
